@@ -4,11 +4,13 @@
 
 Live app: https://shermaineyap.github.io/offercheck/
 
+Demo video: see `media/OfferCheck_demo.mp4` (link to YouTube in the Devpost submission).
+
 Built by Shermaine Yap (APU, Malaysia) for the ML Empowerment Build Challenge 4.0.
 
 ## Why
 
-Malaysian police recorded 8,911 part-time job scam cases and RM222 million in losses in 2025, and 1,537 cases with RM31.8 million lost in January to March 2026 ([Randstad Malaysia citing PDRM](https://www.randstad.com.my/what-are-job-scams-malaysia/)). The offers arrive as short, casual chat messages in English, Malay or a mix of both. Bank Negara Malaysia has found that about 95% of online fraud cases are transfers the victim authorised themselves ([RinggitPlus](https://ringgitplus.com/en/guides/how-to-spot-and-avoid-financial-scams/)), so the best moment to stop the scam is when the message is read.
+Malaysian police recorded 8,926 part-time job scam cases and RM222.9 million in losses in 2025, up 144% on 2024 ([The Star, 10 Jan 2026](https://www.thestar.com.my/news/nation/2026/01/10/cops-no-fees-for-job-applications)), and another 1,537 cases with RM31.8 million lost in January to March 2026 ([NST](https://www.nst.com.my/amp/news/nation/2026/05/1430474/malaysia-records-1537-job-scam-cases-rm318mil-losses-q1)). The offers arrive as short, casual chat messages in English, Malay or a mix of both. Bank Negara Malaysia has found that about 95% of online fraud cases are transfers the victim authorised themselves ([RinggitPlus](https://ringgitplus.com/en/guides/how-to-spot-and-avoid-financial-scams/)), so the best moment to stop the scam is when the message is read.
 
 Most published fake-job detectors are trained on EMSCAD: 17,880 English job-board ads from 2012 to 2014, of which 866 are fraudulent ([Vidros et al., 2017](https://mdpi.com/1999-5903/9/1/6)). We tested whether a model like that works on the messages Malaysians actually receive.
 

@@ -1,0 +1,10 @@
+[
+ {"id":"s1","kind":"slide","lines":["In 2025, Malaysians reported nearly nine thousand part-time job scams to the police, and lost two hundred and twenty-two million ringgit.","The offers arrive on WhatsApp and Telegram, in English, in Malay, or in a mix of both."]},
+ {"id":"s2","kind":"slide","lines":["Bank Negara found that about ninety-five percent of online fraud cases are transfers the victim made themselves.","So the best moment to stop a scam is when you first read the message."]},
+ {"id":"s3","kind":"slide","lines":["Most fake job detectors learn from EMSCAD: seventeen thousand English job-board ads from over ten years ago.","Before building anything, I tested a model like that on thirty-two real Malaysian scam messages. It caught nine."]},
+ {"id":"s4","kind":"app","lines":["So I built OfferCheck. You paste the message you got, and check it.","The model marks the words that made it look like a scam, like a daily salary, online work, and contact me on WhatsApp.","Then it tells you what to do. Never pay to get a job. Check the number on Semak Mule. And if you've already sent money, call 997."]},
+ {"id":"s5","kind":"app","lines":["It reads Malay too, like this registration fee scam.","And a genuine job post from a Cisco Academy comes back clean."]},
+ {"id":"s6","kind":"slide","lines":["To fix the gap, I wrote a hundred and seventy-one Malaysian-style training messages from police descriptions of these scams, including casual genuine posts, so the model can't just learn that informal means scam.","On the real test set, OfferCheck now catches twenty-nine of thirty-two scams.","The same model design without the Malaysian data catches six, so the data is what makes the difference."]},
+ {"id":"s7","kind":"slide","lines":["The model runs entirely in your browser, so your messages never leave your phone.","It isn't perfect. It wrongly flags eight of forty-six genuine posts, and it misses small talk that never mentions pay.","Every test message and its source is in the open repository."]},
+ {"id":"s8","kind":"slide","lines":["OfferCheck. Check the offer, before you reply."]}
+]
