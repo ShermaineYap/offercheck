@@ -1,0 +1,141 @@
+{
+  "baseline_emscad_word": {
+    "emscad_holdout": {
+      "n": 3576,
+      "precision": 0.793,
+      "recall": 0.861,
+      "f1": 0.825,
+      "auc": 0.985,
+      "tp": 149,
+      "fp": 39,
+      "fn": 24,
+      "tn": 3364
+    },
+    "malaysia_real": {
+      "n": 78,
+      "precision": 0.562,
+      "recall": 0.281,
+      "f1": 0.375,
+      "auc": 0.599,
+      "tp": 9,
+      "fp": 7,
+      "fn": 23,
+      "tn": 39
+    },
+    "recall_ci": [
+      0.125,
+      0.441
+    ],
+    "fpr_ci": [
+      0.054,
+      0.26
+    ]
+  },
+  "ablation_emscad_word_char": {
+    "emscad_holdout": {
+      "n": 3576,
+      "precision": 0.791,
+      "recall": 0.855,
+      "f1": 0.822,
+      "auc": 0.984,
+      "tp": 148,
+      "fp": 39,
+      "fn": 25,
+      "tn": 3364
+    },
+    "malaysia_real": {
+      "n": 78,
+      "precision": 0.6,
+      "recall": 0.188,
+      "f1": 0.286,
+      "auc": 0.612,
+      "tp": 6,
+      "fp": 4,
+      "fn": 26,
+      "tn": 42
+    },
+    "recall_ci": [
+      0.061,
+      0.325
+    ],
+    "fpr_ci": [
+      0.02,
+      0.178
+    ]
+  },
+  "adapted_emscad_plus_my": {
+    "emscad_holdout": {
+      "n": 3576,
+      "precision": 0.806,
+      "recall": 0.838,
+      "f1": 0.822,
+      "auc": 0.983,
+      "tp": 145,
+      "fp": 35,
+      "fn": 28,
+      "tn": 3368
+    },
+    "malaysia_real": {
+      "n": 78,
+      "precision": 0.784,
+      "recall": 0.906,
+      "f1": 0.841,
+      "auc": 0.93,
+      "tp": 29,
+      "fp": 8,
+      "fn": 3,
+      "tn": 38
+    },
+    "recall_ci": [
+      0.8,
+      1.0
+    ],
+    "fpr_ci": [
+      0.073,
+      0.289
+    ]
+  },
+  "adapted_by_lang": {
+    "en": {
+      "n": 61,
+      "precision": 0.76,
+      "recall": 0.864,
+      "f1": 0.809,
+      "auc": 0.913,
+      "tp": 19,
+      "fp": 6,
+      "fn": 3,
+      "tn": 33
+    },
+    "ms": {
+      "n": 17,
+      "precision": 0.833,
+      "recall": 1.0,
+      "f1": 0.909,
+      "auc": 0.986,
+      "tp": 10,
+      "fp": 2,
+      "fn": 0,
+      "tn": 5
+    }
+  },
+  "adapted_by_stage": {
+    "first_contact": {
+      "n": 12,
+      "flagged_rate": 1.0
+    },
+    "follow_up": {
+      "n": 20,
+      "flagged_rate": 0.85
+    },
+    "n/a": {
+      "n": 46,
+      "flagged_rate": 0.174
+    }
+  },
+  "leakage": {
+    "max": 0.448,
+    "median": 0.201,
+    "p95": 0.348
+  }
+}
