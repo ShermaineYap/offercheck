@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Scorer, BANDS, type Result, type Model } from './scorer';
 import metrics from './metrics.json';
 import { copy, REPO_URL, type Lang } from './copy';
+import { findDetails, lookupValue, checkableOnSemakMule, cleanOcrText, type Detail } from './extract';
+import { readImage } from './ocr';
 import './app.css';
 
 // Highlight levels are fixed log-odds contributions, so a calm message stays mostly unmarked.
@@ -41,6 +43,11 @@ export default function App() {
   const [text, setText] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const [checked, setChecked] = useState('');
+  const [details, setDetails] = useState<Detail[]>([]);
+  const [fromImage, setFromImage] = useState(false);
+  const [sender, setSender] = useState<string[]>([]);
+  const [ocr, setOcr] = useState<{ state: 'idle' | 'reading' | 'error'; p: number }>({ state: 'idle', p: 0 });
+  const fileRef = useRef<HTMLInputElement>(null);
   const [view, setView] = useState<View>(() => (location.hash === '#how-we-tested' ? 'tested' : 'check'));
   const resultRef = useRef<HTMLElement>(null);
 
@@ -64,11 +71,33 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  function check(msg = text) {
+  function check(msg = text, senderLines = fromImage ? sender : []) {
     if (!scorer || !msg.trim()) return;
     setResult(scorer.score(msg));
     setChecked(msg);
+    setDetails([...senderLines.flatMap((l) => findDetails(l)), ...findDetails(msg)]);
     requestAnimationFrame(() => resultRef.current?.focus());
+  }
+
+  async function readFile(file: File | null | undefined) {
+    if (!file || !file.type.startsWith('image/')) return;
+    setOcr({ state: 'reading', p: 0 });
+    setResult(null);
+    try {
+      const raw = await readImage(file, (p) => setOcr({ state: 'reading', p }));
+      const { text: msg, sender: from } = cleanOcrText(raw);
+      setOcr({ state: 'idle', p: 1 });
+      if (!msg) {
+        setOcr({ state: 'error', p: 0 });
+        return;
+      }
+      setText(msg);
+      setSender(from);
+      setFromImage(true);
+      check(msg, from);
+    } catch {
+      setOcr({ state: 'error', p: 0 });
+    }
   }
 
   return (
@@ -104,7 +133,17 @@ export default function App() {
             <textarea
               id="msg"
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => {
+                setText(e.target.value);
+                if (!e.target.value) setFromImage(false);
+              }}
+              onPaste={(e) => {
+                const img = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
+                if (img) {
+                  e.preventDefault();
+                  readFile(img);
+                }
+              }}
               placeholder={t.placeholder}
               rows={6}
               onKeyDown={(e) => {
@@ -115,8 +154,32 @@ export default function App() {
               <button className="primary" onClick={() => check()} disabled={!scorer || !text.trim()}>
                 {scorer ? t.checkBtn : t.loading}
               </button>
-              <span className="privacy">{t.privacy}</span>
+              <button
+                className="secondary"
+                onClick={() => fileRef.current?.click()}
+                disabled={!scorer || ocr.state === 'reading'}
+              >
+                {t.uploadBtn}
+              </button>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={(e) => {
+                  readFile(e.target.files?.[0]);
+                  e.target.value = '';
+                }}
+              />
             </div>
+            <p className="privacy">{t.privacy}</p>
+            {ocr.state === 'reading' && (
+              <div className="ocr-progress" role="status">
+                <span>{t.reading}</span>
+                <progress max={1} value={ocr.p} aria-label={t.reading} />
+              </div>
+            )}
+            {ocr.state === 'error' && <p className="error">{t.ocrError}</p>}
             {loadError && <p className="error">{t.loadError}</p>}
             <div className="samples">
               <span>{t.tryOne}</span>
@@ -127,7 +190,8 @@ export default function App() {
                   disabled={!scorer}
                   onClick={() => {
                     setText(s.text);
-                    check(s.text);
+                    setFromImage(false);
+                    check(s.text, []);
                   }}
                 >
                   {t.samples[s.key]}
@@ -144,6 +208,7 @@ export default function App() {
                 <p className="verdict-note">{t.verdictNote[result.band]}</p>
               </div>
 
+              {fromImage && <p className="from-image">{t.fromImage}</p>}
               <div className="bubble-wrap">
                 <p className="bubble-caption">{t.markedCaption}</p>
                 <Marked text={checked} result={result} />
@@ -163,6 +228,8 @@ export default function App() {
                   <p className="fine">{t.whyNote}</p>
                 </div>
               )}
+
+              {details.length > 0 && <Details items={details} lang={lang} />}
 
               <div className="next">
                 <h3>{t.nextTitle}</h3>
@@ -192,6 +259,48 @@ export default function App() {
           {t.footer} <a href={REPO_URL}>{t.source}</a>
         </p>
       </footer>
+    </div>
+  );
+}
+
+function Details({ items, lang }: { items: Detail[]; lang: Lang }) {
+  const t = copy[lang].details;
+  const [copied, setCopied] = useState<string | null>(null);
+  const uniq = items.filter((d, i) => items.findIndex((e) => lookupValue(e) === lookupValue(d)) === i);
+  return (
+    <div className="details">
+      <h3>{t.title}</h3>
+      <p className="fine">{t.intro}</p>
+      <ul>
+        {uniq.map((d) => {
+          const v = lookupValue(d);
+          return (
+            <li key={d.kind + v}>
+              <span className="kind">{t.kind[d.kind]}</span>
+              <code>{d.value}</code>
+              {checkableOnSemakMule(d) ? (
+                <span className="actions">
+                  <button
+                    className="small"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(v).catch(() => {});
+                      setCopied(v);
+                    }}
+                  >
+                    {copied === v ? t.copied : t.copy}
+                  </button>
+                  <a className="small" href="https://semakmule.rmp.gov.my" target="_blank" rel="noreferrer">
+                    {t.check}
+                  </a>
+                </span>
+              ) : (
+                <span className="note">{t.note[d.kind]}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {uniq.some(checkableOnSemakMule) && <p className="fine">{t.noRecord}</p>}
     </div>
   );
 }

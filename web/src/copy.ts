@@ -2,6 +2,7 @@ export type Lang = 'en' | 'ms';
 export const REPO_URL = 'https://github.com/ShermaineYap/offercheck';
 
 type Band = 'scam' | 'unclear' | 'normal';
+type Kind = 'phone' | 'account' | 'link' | 'email' | 'handle';
 interface NextStep {
   title: string;
   body: string;
@@ -14,13 +15,33 @@ const en = {
   navTested: 'How we tested it',
   langLabel: 'Tukar ke Bahasa Melayu',
   title: 'Got a job offer that sounds too easy?',
-  lede: 'Paste the message you got on WhatsApp, Telegram or social media. OfferCheck marks the parts that read like a part-time job scam and tells you what to do next.',
+  lede: 'Paste the message you got on WhatsApp, Telegram or social media, or upload a screenshot or job poster. OfferCheck marks the parts that read like a part-time job scam, pulls out the numbers to check, and tells you what to do next.',
   composerLabel: 'Message to check',
   pasteLabel: 'Paste the job message',
   placeholder: 'Paste the job offer here, in English, Malay or a mix of both…',
   checkBtn: 'Check this message',
   loading: 'Loading the model…',
-  privacy: 'Checked on your device. The message is never sent anywhere.',
+  privacy: 'Checked on your device. Your message and screenshot are never sent anywhere.',
+  uploadBtn: 'Upload a screenshot',
+  reading: 'Reading the screenshot on your device…',
+  ocrError: 'Could not read any text in that image. Try a sharper screenshot, or paste the message instead.',
+  fromImage: 'Read from your screenshot on this device. Check the text in the box matches the message, then check again if you fix anything.',
+  details: {
+    title: 'Numbers and links in this message',
+    intro: 'Scammers change their wording, but they reuse phone numbers and bank accounts. Search these on PDRM Semak Mule before you reply.',
+    kind: { phone: 'Phone', account: 'Bank account', link: 'Link', email: 'E-mail', handle: 'Telegram' } as Record<Kind, string>,
+    copy: 'Copy',
+    copied: 'Copied',
+    check: 'Check on Semak Mule',
+    note: {
+      link: 'Do not open links from a stranger, and never log in or pay through one.',
+      email: 'Real companies hire from a company address, not a free e-mail account.',
+      handle: 'Real recruiters do not move you to a Telegram group to earn commission.',
+      phone: '',
+      account: '',
+    } as Record<Kind, string>,
+    noRecord: '"No record found" on Semak Mule does not mean the number is safe. New scam numbers appear every day.',
+  },
   loadError: 'The model could not load. Check your connection and refresh the page.',
   tryOne: 'Or try a real message:',
   samples: {
@@ -53,7 +74,7 @@ const en = {
     { title: 'Already sent money?', body: 'Call the National Scam Response Centre at 997 straight away, 24 hours a day. The sooner you call, the better the chance your bank can freeze the money.', link: { href: 'tel:997', label: 'Call 997' } },
   ] as NextStep[],
   disclaimer: 'OfferCheck is a student research project and a second opinion, not a guarantee. It can be wrong in both directions.',
-  footer: 'OfferCheck runs a small machine-learning model in your browser. Built for the ML Empowerment Build Challenge 4.0.',
+  footer: 'OfferCheck runs a small machine-learning model and a text reader in your browser. Screenshot reading and number checks were added for LaunchPad Hacks.',
   source: 'Code, data and model on GitHub',
   tested: {
     title: 'How we tested OfferCheck',
@@ -88,6 +109,15 @@ const en = {
         ],
       },
       {
+        h: 'Screenshots and numbers (added for LaunchPad Hacks)',
+        p: [
+          'Many offers are shared as screenshots or posters, so OfferCheck now reads images on your device with an open-source text reader (Tesseract, English and Malay). To test it, we turned each of the 78 test messages into a phone chat screenshot, in light and dark mode, filling the removed phone numbers with invented ones, then compared the decision from the screenshot with the decision from the typed text.',
+          'First run: the same decision for 74 of 78 messages in both modes. All four changes were posts close to the 0.5 line, and the cause was the chat header: the reader added the sender\'s phone number to the message. We changed OfferCheck to treat a line that is only a phone number as the sender, listed for checking but not scored. Second run, with a realistic header: the same decision for 77 of 78 messages in both modes. The one change is a genuine post that moved from 0.49 to 0.64. This fix was found by looking at these test messages, so the second-run figure is optimistic.',
+          'Our test screenshots are clean and computer-made. Photos of a screen, blurry images and posters with decorative fonts will be read less accurately, so always check the text in the box.',
+          'We also tested whether real phone numbers should be replaced with the placeholders used in the training data before scoring. It changed no decisions, so OfferCheck scores your message exactly as written and only uses the numbers it finds for the Semak Mule check.',
+        ],
+      },
+      {
         h: 'Where it fails',
         p: [
           'It misses follow-up messages that do not mention pay or tasks, such as a "recruiter" describing their digital marketing company. It catches the first message and the task instructions, but not the small talk in between.',
@@ -106,13 +136,33 @@ const ms: typeof en = {
   navTested: 'Cara kami uji',
   langLabel: 'Switch to English',
   title: 'Dapat tawaran kerja yang terlalu mudah?',
-  lede: 'Tampal mesej yang anda terima di WhatsApp, Telegram atau media sosial. OfferCheck tandakan bahagian yang berbunyi seperti penipuan kerja sambilan dan beritahu apa yang perlu dibuat.',
+  lede: 'Tampal mesej yang anda terima di WhatsApp, Telegram atau media sosial, atau muat naik tangkapan skrin atau poster kerja. OfferCheck tandakan bahagian yang berbunyi seperti penipuan kerja sambilan, keluarkan nombor untuk disemak, dan beritahu apa yang perlu dibuat.',
   composerLabel: 'Mesej untuk disemak',
   pasteLabel: 'Tampal mesej kerja',
   placeholder: 'Tampal tawaran kerja di sini, dalam Bahasa Melayu, Inggeris atau campuran…',
   checkBtn: 'Semak mesej ini',
   loading: 'Memuatkan model…',
-  privacy: 'Disemak dalam peranti anda. Mesej tidak dihantar ke mana-mana.',
+  privacy: 'Disemak dalam peranti anda. Mesej dan tangkapan skrin anda tidak dihantar ke mana-mana.',
+  uploadBtn: 'Muat naik tangkapan skrin',
+  reading: 'Membaca tangkapan skrin dalam peranti anda…',
+  ocrError: 'Tiada teks dapat dibaca dalam gambar itu. Cuba tangkapan skrin yang lebih jelas, atau tampal mesej itu.',
+  fromImage: 'Dibaca daripada tangkapan skrin anda dalam peranti ini. Pastikan teks dalam kotak sama dengan mesej, dan semak semula jika anda membetulkan apa-apa.',
+  details: {
+    title: 'Nombor dan pautan dalam mesej ini',
+    intro: 'Penipu menukar ayat, tetapi mereka guna semula nombor telefon dan akaun bank. Cari nombor ini di Semak Mule PDRM sebelum membalas.',
+    kind: { phone: 'Telefon', account: 'Akaun bank', link: 'Pautan', email: 'E-mel', handle: 'Telegram' },
+    copy: 'Salin',
+    copied: 'Disalin',
+    check: 'Semak di Semak Mule',
+    note: {
+      link: 'Jangan buka pautan daripada orang yang tidak dikenali, dan jangan log masuk atau membayar melaluinya.',
+      email: 'Syarikat sebenar mengambil pekerja melalui e-mel syarikat, bukan akaun e-mel percuma.',
+      handle: 'Perekrut sebenar tidak memindahkan anda ke kumpulan Telegram untuk dapat komisen.',
+      phone: '',
+      account: '',
+    },
+    noRecord: '"Tiada rekod" di Semak Mule tidak bermakna nombor itu selamat. Nombor penipuan baharu muncul setiap hari.',
+  },
   loadError: 'Model tidak dapat dimuatkan. Semak sambungan internet dan muat semula halaman.',
   tryOne: 'Atau cuba mesej sebenar:',
   samples: { scamEn: 'Penipuan, Inggeris', scamMs: 'Penipuan, Melayu', real: 'Iklan kerja sebenar', missed: 'Penipuan yang terlepas' },
@@ -140,7 +190,7 @@ const ms: typeof en = {
     { title: 'Sudah pindahkan wang?', body: 'Hubungi Pusat Respons Penipuan Kebangsaan (NSRC) di 997 dengan segera, 24 jam sehari. Lebih cepat anda telefon, lebih tinggi peluang bank membekukan wang itu.', link: { href: 'tel:997', label: 'Telefon 997' } },
   ],
   disclaimer: 'OfferCheck ialah projek penyelidikan pelajar dan pendapat kedua, bukan jaminan. Ia boleh tersilap ke dua-dua arah.',
-  footer: 'OfferCheck menjalankan model pembelajaran mesin kecil dalam pelayar anda. Dibina untuk ML Empowerment Build Challenge 4.0.',
+  footer: 'OfferCheck menjalankan model pembelajaran mesin kecil dan pembaca teks dalam pelayar anda. Bacaan tangkapan skrin dan semakan nombor ditambah untuk LaunchPad Hacks.',
   source: 'Kod, data dan model di GitHub',
   tested: {
     ...en.tested,

@@ -123,3 +123,25 @@ footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
   .bubble .hl { animation: swipe .45s ease-out both; }
   @keyframes swipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
 }
+
+/* LaunchPad Hacks additions */
+.secondary {
+  font: inherit; font-weight: 700; background: transparent; color: var(--ink); border: 2px solid var(--ink);
+  border-radius: 12px; padding: .6rem 1rem; cursor: pointer;
+}
+.secondary:disabled { opacity: .45; cursor: not-allowed; }
+.composer .privacy { margin: .5rem 0 0; }
+.ocr-progress { display: flex; align-items: center; gap: .75rem; margin-top: .5rem; color: var(--muted); font-size: .95rem; }
+.ocr-progress progress { flex: 1; accent-color: var(--ink); height: .6rem; }
+.from-image { background: #fff8d6; border-left: 4px solid var(--marker-3); padding: .5rem .75rem; border-radius: 6px; font-size: .95rem; }
+.details { margin: 1.25rem 0; }
+.details ul { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .5rem; }
+.details li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; background: var(--bg); border-radius: 10px; padding: .5rem .75rem; }
+.details .kind { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); min-width: 6.5rem; }
+.details code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95rem; word-break: break-all; }
+.details .actions { display: flex; gap: .5rem; margin-left: auto; }
+.details .note { flex-basis: 100%; color: var(--muted); font-size: .9rem; }
+.small {
+  font: inherit; font-size: .9rem; font-weight: 700; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: .15rem .7rem; cursor: pointer; text-decoration: none;
+}

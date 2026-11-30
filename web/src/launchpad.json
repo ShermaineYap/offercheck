@@ -1,0 +1,59 @@
+{
+ "test_messages": 78,
+ "messages_with_contact_details": 18,
+ "reference": {
+  "name": "Reference (placeholder text)",
+  "scams_caught": 29,
+  "scams_total": 32,
+  "genuine_flagged": 8,
+  "genuine_total": 46,
+  "same_decision_as_reference": 78,
+  "n": 78
+ },
+ "raw_numbers": {
+  "name": "Real numbers, scored as typed",
+  "scams_caught": 29,
+  "scams_total": 32,
+  "genuine_flagged": 8,
+  "genuine_total": 46,
+  "same_decision_as_reference": 78,
+  "n": 78
+ },
+ "ocr_light": {
+  "name": "Screenshot, light mode",
+  "scams_caught": 29,
+  "scams_total": 32,
+  "genuine_flagged": 9,
+  "genuine_total": 46,
+  "same_decision_as_reference": 77,
+  "n": 78
+ },
+ "ocr_dark": {
+  "name": "Screenshot, dark mode",
+  "scams_caught": 29,
+  "scams_total": 32,
+  "genuine_flagged": 9,
+  "genuine_total": 46,
+  "same_decision_as_reference": 77,
+  "n": 78
+ },
+ "ocr_ms_median_node": 802,
+ "run1_ocr_light": {
+  "name": "Screenshot, light mode",
+  "scams_caught": 30,
+  "scams_total": 32,
+  "genuine_flagged": 11,
+  "genuine_total": 46,
+  "same_decision_as_reference": 74,
+  "n": 78
+ },
+ "run1_ocr_dark": {
+  "name": "Screenshot, dark mode",
+  "scams_caught": 30,
+  "scams_total": 32,
+  "genuine_flagged": 11,
+  "genuine_total": 46,
+  "same_decision_as_reference": 74,
+  "n": 78
+ }
+}

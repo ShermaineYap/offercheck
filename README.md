@@ -8,6 +8,8 @@ Demo video: see `media/OfferCheck_demo.mp4` (link to YouTube in the Devpost subm
 
 Built by Shermaine Yap (APU, Malaysia) for the ML Empowerment Build Challenge 4.0.
 
+> **LaunchPad Hacks version:** this branch adds screenshot reading on the device and Semak Mule checks for the numbers in a message. Live at https://shermaineyap.github.io/offercheck-launchpad/. What was added, and how it was measured, is in [LAUNCHPAD.md](LAUNCHPAD.md).
+
 ## Why
 
 Malaysian police recorded 8,926 part-time job scam cases and RM222.9 million in losses in 2025, up 144% on 2024 ([The Star, 10 Jan 2026](https://www.thestar.com.my/news/nation/2026/01/10/cops-no-fees-for-job-applications)), and another 1,537 cases with RM31.8 million lost in January to March 2026 ([NST](https://www.nst.com.my/amp/news/nation/2026/05/1430474/malaysia-records-1537-job-scam-cases-rm318mil-losses-q1)). The offers arrive as short, casual chat messages in English, Malay or a mix of both. Bank Negara Malaysia has found that about 95% of online fraud cases are transfers the victim authorised themselves ([RinggitPlus](https://ringgitplus.com/en/guides/how-to-spot-and-avoid-financial-scams/)), so the best moment to stop the scam is when the message is read.
