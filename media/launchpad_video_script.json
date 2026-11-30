@@ -1,0 +1,95 @@
+[
+ {
+  "id": "s1",
+  "kind": "slide",
+  "title": "Job scams hit students first",
+  "lines": [
+   "Malaysian police recorded about nine thousand part-time job scam cases in 2025, with two hundred and twenty-two million ringgit lost.",
+   "Another fifteen hundred cases came in just the first three months of this year, and students are a named target."
+  ],
+  "durs": [
+   7.89,
+   5.93
+  ]
+ },
+ {
+  "id": "s2",
+  "kind": "slide",
+  "title": "OfferCheck, now for LaunchPad",
+  "lines": [
+   "OfferCheck reads a job offer and marks the parts that sound like a scam. It runs entirely in your browser.",
+   "For LaunchPad Hacks, I added two things: reading screenshots and posters, and pulling out the phone numbers and bank accounts so you can check them."
+  ],
+  "durs": [
+   6.41,
+   7.92
+  ]
+ },
+ {
+  "id": "s3",
+  "kind": "app",
+  "title": "Numbers you can check",
+  "lines": [
+   "Here's an offer with a bank account and a WhatsApp number.",
+   "OfferCheck marks the scam phrases, and lists every number it finds.",
+   "One tap copies the number, and the next opens PDRM's Semak Mule, to see if it has been reported."
+  ],
+  "durs": [
+   2.75,
+   4.59,
+   6.04
+  ]
+ },
+ {
+  "id": "s4",
+  "kind": "app",
+  "title": "Screenshots, read on your phone",
+  "lines": [
+   "Many offers get forwarded as screenshots. Upload one, and OfferCheck reads it right here on your phone. Nothing is uploaded.",
+   "The sender's number from the chat header goes onto the check list, not into the score."
+  ],
+  "durs": [
+   7.97,
+   4.37
+  ]
+ },
+ {
+  "id": "s5",
+  "kind": "app",
+  "title": "Bahasa Melayu",
+  "lines": [
+   "And everything works in Bahasa Melayu too."
+  ],
+  "durs": [
+   2.47
+  ]
+ },
+ {
+  "id": "s6",
+  "kind": "slide",
+  "title": "Measured, not assumed",
+  "lines": [
+   "I tested it on the same seventy-eight real Malaysian messages, turned into chat screenshots in light and dark mode.",
+   "On the first run, seventy-four gave the same decision as the typed text. The four changes came from the chat header, so I fixed that.",
+   "On the second run, seventy-seven of seventy-eight matched. That fix came from looking at the test set, so treat it as optimistic."
+  ],
+  "durs": [
+   6.2,
+   7.79,
+   7.81
+  ]
+ },
+ {
+  "id": "s7",
+  "kind": "slide",
+  "title": "Limits, and where to try it",
+  "lines": [
+   "Real photos and decorated posters will read worse, and a clean result never proves a job is real.",
+   "Try it at shermaineyap dot github dot io, slash offercheck dash launchpad."
+  ],
+  "durs": [
+   5.98,
+   5.05
+  ]
+ }
+]
