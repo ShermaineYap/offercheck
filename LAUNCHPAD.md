@@ -2,12 +2,12 @@
 
 This branch (`launchpad`) is the version submitted to LaunchPad Hacks. It extends OfferCheck,
 which was first built on 29 Nov 2026 for the ML Empowerment Build Challenge 4.0. That version is
-tagged `ml-empowerment-submission` and is still live at https://shermaineyap.github.io/offercheck/.
+commit `b190051` on `main` and is still live at https://shermaineyap.github.io/offercheck/.
 
 Live LaunchPad version: https://shermaineyap.github.io/offercheck-launchpad/
 
 ## Built before LaunchPad's judging, for another event (29 Nov 2026)
-Everything at tag `ml-empowerment-submission`: the Malaysian test set, the training data, the
+Everything at commit `b190051` (`main`): the Malaysian test set, the training data, the
 in-browser model, the result screen with highlights, the Malay interface and the "How we tested it" page.
 
 ## Added during LaunchPad Hacks (30 Nov to 4 Dec 2026)
